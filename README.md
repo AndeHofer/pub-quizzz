@@ -30,6 +30,7 @@ REMEMBER_ME_KEY
 
 ## Ideas
 
+- Participations in team list
 - Add team stats in team view
 - Move project to Codeberg
 - add text for hints before a hint revealed like already possible with pics
