@@ -30,8 +30,6 @@ REMEMBER_ME_KEY
 
 ## Ideas
 
-- add user to run the app, no root anymore
-- Add team stats in team view
 - Move project to Codeberg
 - add text for hints before a hint revealed like already possible with pics
 - usage statistics for admin
@@ -40,6 +38,8 @@ REMEMBER_ME_KEY
 
 ### Done
 
+- ~~Add team stats in team view~~
+- ~~add user to run the app, no root anymore~~
 - ~~Participations in team list~~
 - ~~make logins durable through restarts~~
 - ~~fix "Anmerkung" in quiz section~~
