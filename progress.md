@@ -2,6 +2,14 @@
 
 ## Open Tasks
 
+### Non-Root Docker Runtime
+
+- [x] Create a dedicated runtime user (`10001:10001`) and prepare the writable data and log directories in `Dockerfile`.
+- [x] Remove the Compose root override, preserving the existing named volumes.
+- [x] Run full Maven verification: 365 backend tests, 120 frontend tests, and frontend type checking passed.
+- [ ] Build and smoke-test the Docker image. Blocked: Docker is unavailable on Windows and in Ubuntu WSL here.
+- Existing root-owned volumes need a one-time ownership change to `10001:10001` before redeploying.
+
 ### Remove Misleading Remember-Me Checkbox
 
 - [x] Remove the checkbox from the generated login page without changing automatic user or admin authentication
