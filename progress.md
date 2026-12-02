@@ -10,12 +10,6 @@
   tests.
 - [x] Run full Maven verification: 365 backend tests, 120 frontend tests, and frontend type checking passed.
 
-### Restore Successful Login Logging
-
-- [x] Restore the original successful-authentication log message without restoring statistics persistence.
-- [x] Add unit and integration coverage for password and automatic login logging.
-- [x] Run full Maven verification: 364 backend tests, 120 frontend tests, and frontend type checking passed.
-
 ### User-Only Remember-Me Login
 
 - [x] Implement user-only signed cookies, session-only admin access, key validation, and local secret protection.
@@ -25,10 +19,18 @@
 
 ### Docker Build Verification
 
-- [ ] Run `docker build --tag pub-quizzz:toolchain-update .` in an environment with Docker installed. Blocked here:
-  Docker is not installed or available on `PATH`.
+- [ ] Run `docker build --tag pub-quizzz:toolchain-update .` with the Maven 3.10.2 build image. Blocked here:
+  Docker is unavailable on Windows and in the local Ubuntu WSL distribution.
 
 ## Finished Phases
+
+### Dependency and Toolchain Updates ✅ COMPLETE
+
+- [x] Updated Axios to 1.21.1 and locked the patched `follow-redirects` 1.16.3.
+- [x] Updated Playwright, Tailwind, Node.js types, Vite, and Vitest and refreshed the npm lockfile.
+- [x] Pinned Node.js 26.14.0 and aligned the Maven wrapper distribution and Docker build image at Maven 3.10.2.
+- [x] Full Maven verification passed: 365 backend tests, 120 frontend tests, and frontend type checking.
+- [x] The npm lockfile advisory check reported zero vulnerabilities.
 
 ### Teams Page Participation Counts ✅ COMPLETE
 
@@ -41,10 +43,5 @@
 
 - Removed the generated checkbox without changing automatic user or admin login behavior.
 - Full Maven verification passed with 365 backend tests, 120 frontend tests, and frontend type checking.
-
-### Restore Successful Login Logging ✅ COMPLETE
-
-- Restored the original INFO message for password and remember-me authentication without database recording.
-- Full Maven verification passed with 364 backend tests, 120 frontend tests, and frontend type checking.
 
 Older finished phases are tracked in `progress_archive.md`.

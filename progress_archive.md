@@ -4,6 +4,12 @@ Archived phases moved out of `progress.md` to keep active progress short and foc
 
 ## Archived Phases
 
+### Restore Successful Login Logging ✅ COMPLETE
+
+- Restored the original INFO message for password and remember-me authentication without database recording.
+- Added unit and integration coverage for password and automatic login logging.
+- Full Maven verification passed with 364 backend tests, 120 frontend tests, and frontend type checking.
+
 ### Remove Login Statistics ✅ COMPLETE
 
 - Removed the admin statistics UI, navigation, frontend types, and page-specific tests.
