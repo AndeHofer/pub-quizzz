@@ -1,18 +1,21 @@
-import type {TeamDTO} from './types';
+import type {ParticipatingTeamDTO} from './types';
 import {escapeHtml} from './html-utils';
 
 const teamNameCollator = new Intl.Collator('de-AT', {sensitivity: 'base'});
 
-export function sortTeamsAlphabetically(teams: TeamDTO[]): TeamDTO[] {
+export function sortTeamsAlphabetically(teams: ParticipatingTeamDTO[]): ParticipatingTeamDTO[] {
     return [...teams].sort((a, b) => teamNameCollator.compare(a.teamName, b.teamName)
         || a.teamName.localeCompare(b.teamName, 'de-AT') || a.teamsId - b.teamsId);
 }
 
-export function renderTeamsMarkup(teams: TeamDTO[]): string {
+export function renderTeamsMarkup(teams: ParticipatingTeamDTO[]): string {
     return sortTeamsAlphabetically(teams).map(team => `
         <li class="border-b border-gray-200 last:border-b-0">
             <a href="/team.html?teamId=${encodeURIComponent(String(team.teamsId))}"
-               class="block px-4 py-3 sm:px-5 sm:py-4 text-blue-600 hover:bg-gray-50 hover:underline font-medium break-words">${escapeHtml(team.teamName)}</a>
+               class="flex items-center justify-between gap-4 px-4 py-3 sm:px-5 sm:py-4 text-blue-600 hover:bg-gray-50 hover:underline font-medium">
+                <span class="min-w-0 break-words">${escapeHtml(team.teamName)}</span>
+                <span class="shrink-0 tabular-nums"><span class="sr-only">Teilnahmen: </span>${escapeHtml(String(team.participationCount))}</span>
+            </a>
         </li>`).join('');
 }
 
@@ -26,7 +29,7 @@ export async function loadTeams(doc: Document = document, request: typeof fetch 
     try {
         const response = await request('/api/teams');
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const teams: TeamDTO[] = await response.json();
+        const teams: ParticipatingTeamDTO[] = await response.json();
         if (teams.length === 0) {
             empty.style.display = 'block';
         } else {

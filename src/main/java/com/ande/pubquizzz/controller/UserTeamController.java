@@ -1,11 +1,11 @@
 package com.ande.pubquizzz.controller;
 
-import com.ande.pubquizzz.dto.TeamResultEntry;
+import com.ande.pubquizzz.dto.ParticipatingTeamDTO;
 import com.ande.pubquizzz.dto.TeamLeaderboardStatistics;
-import com.ande.pubquizzz.dto.TeamDTO;
+import com.ande.pubquizzz.dto.TeamResultEntry;
 import com.ande.pubquizzz.service.ResultService;
-import com.ande.pubquizzz.service.TeamStatisticsService;
 import com.ande.pubquizzz.service.TeamService;
+import com.ande.pubquizzz.service.TeamStatisticsService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
@@ -23,7 +23,7 @@ public class UserTeamController {
     private final TeamService teamService;
 
     @GetMapping
-    public List<TeamDTO> getParticipatingTeams() {
+    public List<ParticipatingTeamDTO> getParticipatingTeams() {
         log.debug("GET /api/teams");
         return teamService.getParticipatingTeams();
     }

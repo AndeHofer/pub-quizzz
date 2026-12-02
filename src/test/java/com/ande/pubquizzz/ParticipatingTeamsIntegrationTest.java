@@ -54,12 +54,12 @@ class ParticipatingTeamsIntegrationTest {
     }
 
     @Test
-    void listsEachParticipatingTeamOnceIncludingZeroPointResults() throws Exception {
+    void listsEachParticipatingTeamOnceWithItsAllTimeQuizCountIncludingZeroPointResults() throws Exception {
         Team alpha = team("Alpha");
         Team beta = team("Beta");
         team("Keine Teilnahme");
-        Quiz first = quiz(1);
-        Quiz second = quiz(2);
+        Quiz first = quiz(2025);
+        Quiz second = quiz(2026);
         result(alpha, first, 5);
         result(alpha, second, 5);
         result(beta, first, 0);
@@ -68,7 +68,8 @@ class ParticipatingTeamsIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)))
                 .andExpect(jsonPath("$[*].teamName", containsInAnyOrder("Alpha", "Beta")))
-                .andExpect(jsonPath("$[*].teamsId", containsInAnyOrder((int) alpha.getTeamsId(), (int) beta.getTeamsId())));
+                .andExpect(jsonPath("$[?(@.teamsId == " + alpha.getTeamsId() + ")].participationCount", containsInAnyOrder(2)))
+                .andExpect(jsonPath("$[?(@.teamsId == " + beta.getTeamsId() + ")].participationCount", containsInAnyOrder(1)));
     }
 
     @Test
@@ -85,10 +86,10 @@ class ParticipatingTeamsIntegrationTest {
         return teams.save(team);
     }
 
-    private Quiz quiz(int month) {
+    private Quiz quiz(int year) {
         Quiz quiz = new Quiz();
-        quiz.setPubDate(LocalDate.of(2026, month, 1));
-        quiz.setSubmitDate(LocalDate.of(2026, month, 2));
+        quiz.setPubDate(LocalDate.of(year, 1, 1));
+        quiz.setSubmitDate(LocalDate.of(year, 1, 2));
         for (int i = 1; i <= 8; i++) {
             List<Hint> hints = IntStream.range(0, i <= 4 ? 4 : 3).mapToObj(index -> {
                 Hint hint = new Hint();

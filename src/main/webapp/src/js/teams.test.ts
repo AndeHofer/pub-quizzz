@@ -1,32 +1,40 @@
 import {describe, expect, it, vi} from 'vitest';
 import {loadTeams, renderTeamsMarkup, sortTeamsAlphabetically} from './teams';
-import type {TeamDTO} from './types';
+import type {ParticipatingTeamDTO} from './types';
 
 describe('participating teams directory', () => {
     it('sorts names alphabetically using German collation without changing the source', () => {
-        const teams: TeamDTO[] = [
-            {teamsId: 1, teamName: 'Zulu'},
-            {teamsId: 2, teamName: 'Äpfel'},
-            {teamsId: 3, teamName: 'Biene'},
-            {teamsId: 4, teamName: 'alpha'},
+        const teams: ParticipatingTeamDTO[] = [
+            {teamsId: 1, teamName: 'Zulu', participationCount: 1},
+            {teamsId: 2, teamName: 'Äpfel', participationCount: 2},
+            {teamsId: 3, teamName: 'Biene', participationCount: 3},
+            {teamsId: 4, teamName: 'alpha', participationCount: 4},
         ];
         expect(sortTeamsAlphabetically(teams).map(team => team.teamName)).toEqual(['alpha', 'Äpfel', 'Biene', 'Zulu']);
         expect(teams[0].teamName).toBe('Zulu');
     });
 
     it('links each team to its detail page and escapes names', () => {
-        const markup = renderTeamsMarkup([{teamsId: 7, teamName: '<Team & Co>'}]);
+        const markup = renderTeamsMarkup([{teamsId: 7, teamName: '<Team & Co>', participationCount: 1}]);
         expect(markup).toContain('/team.html?teamId=7');
         expect(markup).toContain('&lt;Team &amp; Co&gt;');
         expect(markup).not.toContain('<Team & Co>');
     });
 
-    it('renders the list after loading teams', async () => {
+    it('renders each participation count in the corresponding team link', async () => {
         const {doc, elements} = fakeDocument();
-        const request = vi.fn().mockResolvedValue({ok: true, json: async () => [{teamsId: 7, teamName: 'Alpha'}]});
+        const teams: ParticipatingTeamDTO[] = [
+            {teamsId: 8, teamName: 'Beta', participationCount: 1},
+            {teamsId: 7, teamName: 'Alpha', participationCount: 12},
+        ];
+        const request = vi.fn().mockResolvedValue({ok: true, json: async () => teams});
         await loadTeams(doc, request as typeof fetch);
         expect(request).toHaveBeenCalledWith('/api/teams');
-        expect(elements.teamsList.innerHTML).toContain('/team.html?teamId=7');
+        const [alpha, beta] = elements.teamsList.innerHTML.split('</a>');
+        expect(alpha).toContain('/team.html?teamId=7');
+        expect(alpha).toContain('>12</span>');
+        expect(beta).toContain('/team.html?teamId=8');
+        expect(beta).toContain('>1</span>');
         expect(elements.teamsList.style.display).toBe('block');
         expect(elements.loading.style.display).toBe('none');
     });

@@ -5,6 +5,7 @@ import com.ande.pubquizzz.database.entities.Result;
 import com.ande.pubquizzz.database.entities.Team;
 import com.ande.pubquizzz.database.repositories.ResultRepository;
 import com.ande.pubquizzz.database.repositories.TeamRepository;
+import com.ande.pubquizzz.dto.ParticipatingTeamDTO;
 import com.ande.pubquizzz.dto.TeamDTO;
 import com.ande.pubquizzz.exception.BusinessValidationException;
 import com.ande.pubquizzz.exception.ResourceNotFoundException;
@@ -40,10 +41,8 @@ public class TeamService {
     }
 
     @Transactional(readOnly = true)
-    public List<TeamDTO> getParticipatingTeams() {
-        return teamRepository.findTeamsWithParticipations().stream()
-                .map(teamMapper::toDTO)
-                .toList();
+    public List<ParticipatingTeamDTO> getParticipatingTeams() {
+        return teamRepository.findTeamsWithParticipations();
     }
 
     @Transactional(readOnly = true)

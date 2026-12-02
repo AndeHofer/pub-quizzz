@@ -36,6 +36,10 @@ export interface TeamDTO {
     teamName: string;
 }
 
+export interface ParticipatingTeamDTO extends TeamDTO {
+    participationCount: number;
+}
+
 export interface AnswerScoreDTO {
     questionNumber: number;
     points: number;

@@ -16,20 +16,6 @@
 - [x] Add unit and integration coverage for password and automatic login logging.
 - [x] Run full Maven verification: 364 backend tests, 120 frontend tests, and frontend type checking passed.
 
-### Remove Login Statistics
-
-- [x] Remove the admin statistics UI, navigation, frontend types, and page-specific tests.
-- [x] Remove the statistics API, successful-login database recording, and obsolete persistence code and tests.
-- [x] Drop the legacy statistics table on startup and after old-backup restores, including failed restores.
-- [x] Exclude the legacy statistics table from new backups.
-- [x] Add migration, legacy-restore, API removal, authentication, and failed-login logging coverage.
-- [x] Run full Maven verification: 362 backend tests, 120 frontend tests, and frontend type checking passed.
-- [x] Remove stale generated login-statistics assets and verify the packaged JAR contains no obsolete statistics files.
-- Added JAR exclusions for old incremental-build copies and removed the two identified generated files from
-  `target/classes`.
-- Added an authenticated integration test confirming the old statistics page is unavailable.
-- Blockers: None.
-
 ### User-Only Remember-Me Login
 
 - [x] Implement user-only signed cookies, session-only admin access, key validation, and local secret protection.
@@ -44,6 +30,13 @@
 
 ## Finished Phases
 
+### Teams Page Participation Counts ✅ COMPLETE
+
+- [x] Return distinct quiz participation counts from the existing team list endpoint.
+- [x] Display the count on the right of each team row.
+- [x] Extend backend and frontend tests for counts, including cross-year and zero-point participations.
+- [x] Run full Maven verification: 365 backend tests, 120 frontend tests, and frontend type checking passed.
+
 ### Remove Misleading Remember-Me Checkbox ✅ COMPLETE
 
 - Removed the generated checkbox without changing automatic user or admin login behavior.
@@ -53,11 +46,5 @@
 
 - Restored the original INFO message for password and remember-me authentication without database recording.
 - Full Maven verification passed with 364 backend tests, 120 frontend tests, and frontend type checking.
-
-### Remove Login Statistics ✅ COMPLETE
-
-- Removed the page, successful-login database recording, API, and legacy database table, including after old-backup
-  restores.
-- Full Maven verification passed with 362 backend tests, 120 frontend tests, and frontend type checking.
 
 Older finished phases are tracked in `progress_archive.md`.

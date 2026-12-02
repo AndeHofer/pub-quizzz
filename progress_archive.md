@@ -4,6 +4,18 @@ Archived phases moved out of `progress.md` to keep active progress short and foc
 
 ## Archived Phases
 
+### Remove Login Statistics ✅ COMPLETE
+
+- Removed the admin statistics UI, navigation, frontend types, and page-specific tests.
+- Removed the statistics API, successful-login database recording, and obsolete persistence code and tests.
+- Dropped the legacy statistics table on startup and after old-backup restores, including failed restores, and excluded
+  it from new backups.
+- Added migration, legacy-restore, API removal, authentication, and failed-login logging coverage, including an
+  authenticated check that the old statistics page is unavailable.
+- Removed stale generated login-statistics assets from `target/classes`, added JAR exclusions for old incremental-build
+  copies, and verified the packaged JAR contains no obsolete statistics files.
+- Full Maven verification passed with 362 backend tests, 120 frontend tests, and frontend type checking.
+
 ### Average Leaderboard Empty State ✅ COMPLETE
 
 - Show a separate explanatory card without table headings when no teams meet the participation minimum.

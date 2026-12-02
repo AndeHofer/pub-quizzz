@@ -30,7 +30,7 @@ REMEMBER_ME_KEY
 
 ## Ideas
 
-- Participations in team list
+- add user to run the app, no root anymore
 - Add team stats in team view
 - Move project to Codeberg
 - add text for hints before a hint revealed like already possible with pics
@@ -40,6 +40,7 @@ REMEMBER_ME_KEY
 
 ### Done
 
+- ~~Participations in team list~~
 - ~~make logins durable through restarts~~
 - ~~fix "Anmerkung" in quiz section~~
 - ~~make news foldable~~
