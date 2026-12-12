@@ -91,6 +91,29 @@
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <executions>
+                    <!--
+                        IntelliJ runs builds with its bundled Maven 3.9.16, so the base rule has to accept it.
+                        Add -DstrictMaven (CLI, Docker, release) to require Maven 3.10.2 or newer instead.
+                    -->
+                    <execution>
+                        <id>enforce-maven</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireMavenVersion>
+                                    <version>[3.9.16,)</version>
+                                </requireMavenVersion>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
                 <configuration>
                     <!-- Keep local credentials on the development classpath, never in the packaged JAR. -->
@@ -118,7 +141,7 @@
                             <goal>install-node-and-npm</goal>
                         </goals>
                         <configuration>
-                            <nodeVersion>v26.14.0</nodeVersion>
+                            <nodeVersion>v26.15.0</nodeVersion>
                         </configuration>
                     </execution>
                     <execution>
@@ -164,6 +187,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-release-plugin</artifactId>
+                <version>3.3.1</version>
                 <configuration>
                     <goals>install</goals>
                     <arguments>-DskipTests</arguments>
@@ -233,4 +257,38 @@
             </plugin>
         </plugins>
     </build>
+    <profiles>
+        <!-- Strict Maven floor for CLI, Docker and release builds (activate with -DstrictMaven). -->
+        <profile>
+            <id>strict-maven</id>
+            <activation>
+                <property>
+                    <name>strictMaven</name>
+                </property>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-enforcer-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>enforce-maven-strict</id>
+                                <goals>
+                                    <goal>enforce</goal>
+                                </goals>
+                                <configuration>
+                                    <rules>
+                                        <requireMavenVersion>
+                                            <version>[3.10.2,)</version>
+                                        </requireMavenVersion>
+                                    </rules>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>

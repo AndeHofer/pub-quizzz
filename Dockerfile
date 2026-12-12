@@ -6,7 +6,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY . .
-RUN mvn clean package -DskipTests
+RUN mvn clean package -DskipTests -DstrictMaven
 # Stage 2: Runtime
 FROM amazoncorretto:25-alpine
 ENV TZ=Europe/Vienna

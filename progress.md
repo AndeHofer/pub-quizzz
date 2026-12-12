@@ -32,13 +32,20 @@
 
 ## Finished Phases
 
-### Dependency and Toolchain Updates ✅ COMPLETE
+### Dependency Updates (December 2026) ✅ COMPLETE
 
-- [x] Updated Axios to 1.21.1 and locked the patched `follow-redirects` 1.16.3.
-- [x] Updated Playwright, Tailwind, Node.js types, Vite, and Vitest and refreshed the npm lockfile.
-- [x] Pinned Node.js 26.14.0 and aligned the Maven wrapper distribution and Docker build image at Maven 3.10.2.
-- [x] Full Maven verification passed: 365 backend tests, 120 frontend tests, and frontend type checking.
-- [x] The npm lockfile advisory check reported zero vulnerabilities.
+- Updated axios to 1.22.0, `@playwright/test` to 1.66.0, `@types/node` to 26.6.12, and Vite to 8.4.2; the lockfile
+  was refreshed and `npm audit` reports zero vulnerabilities.
+- Pinned `maven-release-plugin` 3.3.1, added `maven-enforcer-plugin` requiring Maven `[3.10.2,)`, and kept MapStruct
+  1.6.3 because 1.7.0 is only a beta.
+- Updated Node.js to v26.15.0 and the Maven wrapper to 3.10.3; the Docker build image stays at 3.10.2 until that
+  image tag is published.
+- Full Maven verification passed with Maven 3.10.3: 365 backend tests, 120 frontend tests, and frontend type checking.
+- IntelliJ builds with its bundled Maven 3.9.16; the CLI wrapper (3.10.3) and the Docker image (3.10.2) stay on 3.10.x
+  because `spring-boot-dependencies` pins every plugin the build uses. The IDE no longer tries to resolve
+  `maven-site-plugin:3.22.0`, which caused the earlier unresolved-plugin error.
+- The base enforcer rule accepts `[3.9.16,)` so IDE builds pass; `-DstrictMaven` activates the `strict-maven` profile,
+  which requires `[3.10.2,)` for CLI, Docker and release builds.
 
 ### Teams Page Participation Counts ✅ COMPLETE
 

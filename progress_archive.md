@@ -4,6 +4,14 @@ Archived phases moved out of `progress.md` to keep active progress short and foc
 
 ## Archived Phases
 
+### Dependency and Toolchain Updates ✅ COMPLETE
+
+- Updated Axios to 1.21.1 and locked the patched `follow-redirects` 1.16.3.
+- Updated Playwright, Tailwind, Node.js types, Vite, and Vitest and refreshed the npm lockfile.
+- Pinned Node.js 26.14.0 and aligned the Maven wrapper distribution and Docker build image at Maven 3.10.2.
+- Full Maven verification passed: 365 backend tests, 120 frontend tests, and frontend type checking.
+- The npm lockfile advisory check reported zero vulnerabilities.
+
 ### Restore Successful Login Logging ✅ COMPLETE
 
 - Restored the original INFO message for password and remember-me authentication without database recording.
